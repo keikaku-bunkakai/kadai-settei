@@ -34,7 +34,7 @@
   .cond .val input, .cond .val select { width: 90px; }
   .cond .pt { display: flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
   .cond .pt input { width: 56px; }
-  .cond.park .val { grid-column: 2 / 4; grid-row: 2; flex-wrap: nowrap; white-space: nowrap; } .cond.park .pt, .cond.park > input, .cond.park .nm { grid-row: 1; } .cond.park .pt { grid-column: 4; } .cond.park .val input { width: 54px; } .cond.park .val select { width: 60px; }
+  .cond.park .val { grid-column: 2 / 4; grid-row: 2; flex-wrap: wrap; gap: 6px 14px; } .cond.park .pk { display: inline-flex; align-items: center; gap: 6px; } .cond.park .pt, .cond.park > input, .cond.park .nm { grid-row: 1; } .cond.park .pt { grid-column: 4; } .cond.park .val input { width: 54px; } .cond.park .val select { width: 60px; }
   .cond.area .val { grid-column: 2 / 4; grid-row: 2; flex-wrap: wrap; } .cond.area .pt, .cond.area > input, .cond.area .nm { grid-row: 1; } .cond.area .val .note { flex-basis: 100%; } .cond.area .val select { width: 116px; } .cond.area .pt { grid-column: 4; }
   input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent2); }
   .cond.off .nm, .cond.off .val, .cond.off .pt { opacity: .35; }
@@ -61,6 +61,20 @@
   .pill.g { background: #064e3b; color: #a7f3d0; } .pill.w { background: #78350f; color: #fde68a; }
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f172a; border: 1px solid var(--accent); padding: 10px 16px; border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; max-width: 90vw; }
   #toast.on { opacity: 1; }
+  .seg { display: inline-flex; gap: 4px; flex-wrap: wrap; } .seg button { min-width: 42px; padding: 7px 10px; font-size: 14px; font-weight: 700; border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 8px; cursor: pointer; } .seg button.on { background: #6366f1; color: #fff; border-color: #a5b4fc; } .cond.off .seg button { cursor: default; }
+  .bpHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel2); }
+  .bpHead b { font-size: 14px; } .bpHead input[type=number] { width: 64px; }
+  .bpNote { font-size: 12px; color: var(--muted, #9aa4b2); margin: 6px 2px; line-height: 1.5; }
+  .bpFloor { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+  .bpFloor h4 { margin: 0 0 6px; font-size: 13px; }
+  .bpRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 3px 0; }
+  .bpRow label.nm { display: inline-flex; align-items: center; gap: 6px; min-width: 150px; font-weight: 600; }
+  .bpModes, .bpAll { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; } .bpAll { margin: 0 0 6px; font-size: 12px; color: var(--muted, #9aa4b2); }
+  label.md { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; cursor: pointer; }
+  label.md-req:has(input:checked) { background: rgba(16,185,129,.22); border-color: #10b981; } label.md-opt:has(input:checked) { background: rgba(234,179,8,.2); border-color: #eab308; } label.md-ng:has(input:checked) { background: rgba(239,68,68,.2); border-color: #ef4444; }
+  label.md input { width: 18px; height: 18px; margin: 0; }
+  .bpRow .rg { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; } .bpRow .rg input { width: 64px; }
+  .bpRow.off .rg { opacity: .35; } .bpRow .dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
   .kindBtn { text-align: left; padding: 10px 12px; font-size: 14px; font-weight: 700; } .kindBtn small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); margin-top: 2px; } .kindBtn.on { background: #6366f1; color: #fff; border-color: #a5b4fc; } .kindBtn.on small { color: #e0e7ff; }
   dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 14px; max-width: 560px; width: calc(100vw - 32px); padding: 16px; }
   dialog::backdrop { background: rgba(2,6,23,.7); }
@@ -71,6 +85,7 @@
 <body>
 <header>
   <h1>🎯 住宅設計 課題設定アプリ</h1>
+  <span class="sub" style="color:#fbbf24;white-space:nowrap">更新版（2026年11月26日更新）</span>
   <span class="sub" id="subTxt">設計条件を設定して、生徒のアプリに配布します</span>
   <span class="sp"></span>
   <button id="btnOpen">📂 課題を読み込んで編集</button>
@@ -155,6 +170,7 @@
   <section class="card" id="secH2" style="display:none">
     <h2><span class="n">4</span>診断スコア・ブロックプラン・動線の条件</h2>
     <div id="hConds2"></div>
+    <div id="bpBox" style="margin-top:10px"></div>
   </section>
 </div>
 
@@ -262,7 +278,8 @@ const S = {
     planScore: { on: true, min: 75, points: 15 },
     blockScore: { on: true, min: 70, points: 15 },
     lifeRoute: { on: true, points: 7 },
-    choreRoute: { on: true, points: 8 }
+    choreRoute: { on: true, points: 8 },
+    blockPlan: { on: false, points: 15, floors: {}, areas: {} }
   }
 };
 const STD_ROOMS = [
@@ -291,6 +308,7 @@ function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on
 function nv(id, d) { const v = parseFloat($(id).value); return isFinite(v) ? v : d; }
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
+function segHtml(k, vals, cur, lab) { return `<span class="seg" data-seg="${k}">${vals.map(v => `<button type="button" data-v="${v}" class="${Number(cur) === v ? 'on' : ''}">${v}</button>`).join('')}</span>${lab ? ' ' + lab : ''}`; }
 function condRow(key, name, hint, spec, obj) {
   const c = (obj || S.c)[key];
   const row = document.createElement('div');
@@ -298,10 +316,18 @@ function condRow(key, name, hint, spec, obj) {
   row.className = 'cond' + (spec === 'area' ? ' area' : '') + (spec === 'park' ? ' park' : '') + (c.on ? '' : ' off');
   let valHtml = '';
   if (spec === 'area') valHtml = `下限 <input type="number" data-k="minVal" value="${c.minVal}" min="1" max="600"><select data-k="minUnit"><option value="sqm" ${c.minUnit === 'sqm' ? 'selected' : ''}>㎡</option><option value="pct" ${c.minUnit === 'pct' ? 'selected' : ''}>上限の%</option></select> 上限 <input type="number" data-k="maxSqm" value="${c.maxSqm}" min="20" max="600"> ㎡<div id="areaNote" class="note" style="font-size:11px;color:#fbbf24"></div>`;
-  else if (spec === 'park') valHtml = `直角<input type="number" data-k="perpendicular" value="${c.perpendicular}" min="0" max="3" style="width:54px"> 平行<input type="number" data-k="parallel" value="${c.parallel}" min="0" max="3" style="width:54px"> 縦列<select data-k="tandem">${[0, 2, 3].map(v => `<option value="${v}" ${c.tandem === v ? 'selected' : ''}>${v}</option>`).join('')}</select> 台`;
+  else if (spec === 'park') valHtml = `<span class="pk">直角${segHtml('perpendicular', [0, 1, 2, 3], c.perpendicular)}</span> <span class="pk">平行${segHtml('parallel', [0, 1, 2, 3], c.parallel)}</span> <span class="pk">縦列${segHtml('tandem', [0, 2, 3], c.tandem)}</span> 台`;
+  else if (spec && Array.isArray(spec[2]) && spec[3] === 'btn') valHtml = segHtml(spec[0], spec[2], c[spec[0]], spec[1]);
   else if (spec && Array.isArray(spec[2])) valHtml = `<select data-k="${spec[0]}">${spec[2].map(v => `<option value="${v}" ${c[spec[0]] === v ? 'selected' : ''}>${v}</option>`).join('')}</select> ${spec[1]}`;
   else if (spec) valHtml = `<input type="number" data-k="${spec[0]}" value="${c[spec[0]]}" min="${spec[2]}" max="${spec[3]}" step="${spec[4]}"> ${spec[1]}`;
   row.innerHTML = `<input type="checkbox" ${c.on ? 'checked' : ''} data-k="on"><div class="nm">${name}<small>${hint}</small></div><div class="val">${valHtml}</div>${isGate ? '<div class="pt" style="font-size:11px;line-height:1.3">配点なし<br>(満たさないと採点不可)</div>' : `<div class="pt">配点<input type="number" data-k="points" value="${c.points}" min="1" max="100"></div>`}`;
+  row.addEventListener('click', e => {
+    const b = e.target.closest('.seg button'); if (!b || !c.on) return;
+    const k = b.parentNode.dataset.seg; c[k] = Number(b.dataset.v);
+    b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    refresh();
+    if (key === 'floors' && (!obj || S.kind === 'both')) { fixRoomFloors(); buildRoomRows(); }
+  });
   row.addEventListener('input', e => {
     const k = e.target.dataset.k; if (!k) return;
     c[k] = k === 'on' ? e.target.checked : k === 'minUnit' ? e.target.value : (parseFloat(e.target.value) || 0);
@@ -312,9 +338,9 @@ function condRow(key, name, hint, spec, obj) {
   return row;
 }
 const HCONDS1 = [
-  ['floors', '階数', 'この階数で設計する', ['count', '階', 1, 3, 1]],
-  ['bcr', '建蔽率の指定', '建蔽率が指定値以内(住宅を配置した場合)', ['target', '%以下', [40, 50, 60, 70, 80]]],
-  ['far', '容積率の指定', '容積率が指定値と前面道路幅員×0.4の小さいほう以内', ['value', '%以下', [50, 60, 80, 100, 150, 200]]],
+  ['floors', '階数', 'この階数で設計する', ['count', '階', [1, 2, 3], 'btn']],
+  ['bcr', '建蔽率の指定', '建蔽率が指定値以内(住宅を配置した場合)', ['target', '%以下', [40, 50, 60, 70, 80], 'btn']],
+  ['far', '容積率の指定', '容積率が指定値と前面道路幅員×0.4の小さいほう以内', ['value', '%以下', [50, 60, 80, 100, 150, 200], 'btn']],
   ['parking', '駐車条件', '直角・平行・縦列の必要台数(診断で判定)', 'park']
 ];
 const HCONDS2 = [
@@ -327,7 +353,100 @@ function buildHConds() {
   const A = $('hConds1'), B = $('hConds2'); A.innerHTML = ''; B.innerHTML = '';
   HCONDS1.forEach(a => A.appendChild(condRow(a[0], a[1], a[2], a[3], S.h)));
   HCONDS2.forEach(a => B.appendChild(condRow(a[0], a[1], a[2], a[3], S.h)));
+  buildBP();
 }
+const BP_KEYS = [['circulation', '交通空間', '#C9CED6'], ['housework', '家事空間', '#4FB0AE'], ['wet', '生理衛生空間', '#6FA8DC'], ['common', '共同空間', '#F6B26B'], ['private', '個人の空間', '#93C47D'], ['storage', '収納空間', '#8E7CC3']];
+let bpSig = '';
+// 構成比連動プリセット：配置計画アプリの構成比の目安（共同25〜38%・個人20〜32%・収納8〜15%・家事8〜15%(9マス以上)・交通15%以下・生理衛生8〜12マス）に、診断の許容誤差±2ポイントを加えて、各階のマス数範囲を求める
+const BP_RATIO = { circulation: [0.04, 0.17], housework: [0.08, 0.17], common: [0.25, 0.38], private: [0.20, 0.32], storage: [0.08, 0.15] };
+const BP_TOL = 0.02;
+function bpAutoAreas(n) {
+  const h = S.h, u = S.unitM * S.unitM, site = siteAreaSqm();
+  const bcrCap = h.bcr.on ? site * h.bcr.target / 100 : site * 0.5, farCap = h.far.on ? site * h.far.value / 100 : Infinity;
+  const a1 = Math.max(4, Math.round(bcrCap / u * 0.85));
+  const up = Math.max(4, Math.round(Math.min(a1, (farCap / u - a1) / Math.max(1, n - 1)) * 0.9));
+  const r = {}; for (let i = 1; i <= n; i++) r[i] = i === 1 ? a1 : up; return r;
+}
+function bpAreas(n) {
+  const auto = bpAutoAreas(n), cur = S.h.blockPlan.areas || {}, r = {};
+  for (let i = 1; i <= n; i++) r[i] = cur[i] > 0 ? cur[i] : auto[i]; return r;
+}
+function bpPreset(n) {
+  const A = bpAreas(n); let T = 0; for (let i = 1; i <= n; i++) T += A[i];
+  const fl = {}; for (let i = 1; i <= n; i++) fl[i] = {};
+  const lo = x => Math.max(0.5, Math.floor(x * 2) / 2), hi = x => Math.ceil(x * 2) / 2;
+  const put = (f, k, mn, mx) => { fl[f][k] = { min: lo(mn), max: Math.min(hi(mx), A[f]) }; };
+  const upper = []; for (let i = 2; i <= n; i++) upper.push(i);
+  const upA = upper.reduce((t, i) => t + A[i], 0);
+  // 共同・家事は1階、個人は2階以上に配置する前提。階をまたぐ余裕として下限は下げる
+  put(1, 'common', BP_RATIO.common[0] * T * 0.85, BP_RATIO.common[1] * T);
+  put(1, 'housework', Math.max(9, BP_RATIO.housework[0] * T), Math.max(BP_RATIO.housework[1] * T, 12));
+  fl[1].private = { optional: true };
+  upper.forEach(f => { const sh = A[f] / upA; put(f, 'private', Math.max(0.5, (BP_RATIO.private[0] - BP_TOL) * T * sh * 0.85), (BP_RATIO.private[1] + BP_TOL) * T * sh * 1.1); fl[f].common = { optional: true }; });
+  // 交通・収納：床面積に比例
+  for (let f = 1; f <= n; f++) {
+    const sh = A[f] / T;
+    put(f, 'circulation', BP_RATIO.circulation[0] * T * sh, BP_RATIO.circulation[1] * T * sh * 1.15);
+    put(f, 'storage', BP_RATIO.storage[0] * T * sh * 0.8, BP_RATIO.storage[1] * T * sh * 1.2);
+  }
+  // 生理衛生：全体8〜12マス。1階6割・上階で4割
+  for (let f = 1; f <= n; f++) { const sh = f === 1 ? 0.6 : 0.4 / upper.length; put(f, 'wet', 8 * sh * 0.8, 12 * sh * 1.25); }
+  return { floors: fl, areas: A, total: T };
+}
+function buildBP() {
+  const box = $('bpBox'); if (!box) return;
+  const n = clamp(Math.round(S.h.floors.count || 1), 1, 3), bp = S.h.blockPlan;
+  bpSig = n + '|' + S.kind;
+  if (S.kind === 'madori') { box.innerHTML = ''; return; }
+  if (n < 2) { box.innerHTML = '<div class="bpNote">※ 階数を2階以上にすると、「各階の必要ブロック」を条件に設定できます。平屋建ては従来の6ブロックの基準で診断します。</div>'; return; }
+  let h = `<div class="bpHead"><label style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" id="bpOn" ${bp.on ? 'checked' : ''}><b>各階の必要ブロックを条件にする</b></label><span>配点<input type="number" id="bpPts" min="1" max="100" value="${bp.points}"></span><button type="button" class="ghost" id="bpPreset">例を入れる（構成比から自動計算）</button></div>`;
+  if (bp.presetNote) h += `<div class="bpNote" style="color:#10b981">✔ ${bp.presetNote}マス数は目安なので、課題に合わせて調整してください。</div>`;
+  { const A = bpAreas(n); h += '<div class="bpNote" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">想定する床面積（マス）：' + Array.from({ length: n }, (_, i) => `<label>${i + 1}階 <input type="number" class="bpArea" data-f="${i + 1}" min="1" step="1" style="width:70px" value="${(bp.areas || {})[i + 1] > 0 ? bp.areas[i + 1] : ''}" placeholder="${A[i + 1]}"></label>`).join('') + '<span>（空欄は建蔽率・容積率から自動。「例を入れる」で、この床面積に対する構成比の目安から各ブロックのマス数を計算します）</span></div>'; }
+  h += '<div class="bpNote">ブロックごとに、その階での扱いをチェックで選びます（各階の「一括」で全ブロックをまとめて設定できます）。「必要」＝配置が必須（広さを最小〜最大マスで指定。空欄は上限なし）／「任意」＝配置してもしなくても減点なし／「不要」＝配置すると不適合で減点。この条件があると、ブロックプランの診断と構成比の表示は、従来の6ブロックの目安ではなく課題の条件で行われます。</div>';
+  for (let f = 1; f <= n; f++) {
+    h += `<div class="bpFloor" data-f="${f}"><h4>${f}階の必要ブロック</h4><div class="bpAll"><span>この階を一括：</span>${[['req', '全て必要'], ['opt', '全て任意'], ['ng', '全て不要']].map(([m, t]) => { const all = BP_KEYS.every(([k]) => { const v = (bp.floors[f] || {})[k]; return (v ? (v.optional ? 'opt' : 'req') : 'ng') === m; }); return `<label class="md md-${m}"><input type="checkbox" class="allmode" data-m="${m}" ${all ? 'checked' : ''}>${t}</label>`; }).join('')}</div>` + BP_KEYS.map(([k, nm, col]) => {
+      const v = (bp.floors[f] || {})[k];
+      const mode = v ? (v.optional ? 'opt' : 'req') : 'ng'; const on = mode === 'req';
+      return `<div class="bpRow ${on ? '' : 'off'}" data-k="${k}"><label class="nm"><span class="dot" style="background:${col}"></span>${nm}</label><span class="bpModes">${[['req', '必要'], ['opt', '任意'], ['ng', '不要']].map(([m, t]) => `<label class="md md-${m}"><input type="checkbox" class="mode" data-m="${m}" ${mode === m ? 'checked' : ''}>${t}</label>`).join('')}</span><span class="rg">最小<input type="number" class="mn" min="0" step="0.5" value="${on && v.min != null ? v.min : ''}" ${on ? '' : 'disabled'}>〜最大<input type="number" class="mx" min="0" step="0.5" value="${on && v.max != null ? v.max : ''}" ${on ? '' : 'disabled'}>マス</span></div>`;
+    }).join('') + '</div>';
+  }
+  box.innerHTML = h;
+}
+function bpClean() {
+  const bp = S.h.blockPlan, n = clamp(Math.round(S.h.floors.count || 1), 1, 3);
+
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const box = $('bpBox'); if (!box) return;
+  box.addEventListener('change', e => {
+    const bp = S.h.blockPlan, t = e.target;
+    if (t.id === 'bpOn') { bp.on = t.checked; refresh(); return; }
+    if (t.classList.contains('bpArea')) { bp.areas = bp.areas || {}; const v = parseFloat(t.value); if (v > 0) bp.areas[t.dataset.f] = v; else delete bp.areas[t.dataset.f]; refresh(); return; }
+    if (t.id === 'bpPts') { bp.points = clamp(Math.round(parseFloat(t.value) || 1), 1, 100); refresh(); return; }
+    if (t.classList.contains('allmode')) {
+      const f = t.closest('.bpFloor').dataset.f, m = t.dataset.m; bp.floors[f] = {};
+      BP_KEYS.forEach(([k]) => { if (m === 'req') bp.floors[f][k] = { min: 1, max: null }; else if (m === 'opt') bp.floors[f][k] = { optional: true }; });
+      buildBP(); refresh(); return;
+    }
+    const row = t.closest('.bpRow'); if (!row) return;
+    const f = row.closest('.bpFloor').dataset.f, k = row.dataset.k;
+    bp.floors[f] = bp.floors[f] || {};
+    if (t.classList.contains('mode')) {
+      const m = t.dataset.m, cur = bp.floors[f][k], cm = cur ? (cur.optional ? 'opt' : 'req') : 'ng';
+      if (cm === m) { buildBP(); return; }
+      bp.floors[f][k] = m === 'req' ? { min: 1, max: null } : m === 'opt' ? { optional: true } : undefined;
+      if (m === 'ng') delete bp.floors[f][k];
+      buildBP();
+    } else if (bp.floors[f][k] && !bp.floors[f][k].optional) {
+      const mn = row.querySelector('.mn').value, mx = row.querySelector('.mx').value;
+      bp.floors[f][k] = { min: mn === '' ? 0 : Math.max(0, parseFloat(mn)), max: mx === '' ? null : Math.max(0, parseFloat(mx)) };
+    }
+    refresh();
+  });
+  box.addEventListener('click', e => {
+    if (e.target.id === 'bpPreset') { const r = bpPreset(clamp(Math.round(S.h.floors.count || 1), 1, 3)); S.h.blockPlan.floors = r.floors; S.h.blockPlan.on = true; S.h.blockPlan.presetNote = `各階の床面積 ${Object.values(r.areas).join('・')}マス（合計${r.total}マス）の構成比から計算しました。`; buildBP(); refresh(); }
+  });
+});
 const SEC_TITLES = {
   madori: { secM3: '法規・規模の条件', secM4: '階数と必要室', secM5: '計画条件(動線・採光など)' },
   haichi: { secH1: '配置計画の条件(階数・建蔽率・容積率・駐車)', secH2: '診断スコア・ブロックプラン・動線の条件' },
@@ -370,7 +489,7 @@ function buildConds() {
   const SH = S.kind === 'both' ? ['kenpei', 'yoseki', 'parking'] : [];
   LEGAL.forEach(a => { if (!SH.includes(a[0])) L.appendChild(condRow(...a)); });
   PLAN.forEach(a => P.appendChild(condRow(...a)));
-  const F = $('floorCond'); F.innerHTML = ''; if (S.kind !== 'both') F.appendChild(condRow('floors', '階数【必須】', '指定した階数で設計されていない場合は採点しません', ['count', '階', 1, 3, 1]));
+  const F = $('floorCond'); F.innerHTML = ''; if (S.kind !== 'both') F.appendChild(condRow('floors', '階数【必須】', '指定した階数で設計されていない場合は採点しません', ['count', '階', [1, 2, 3], 'btn']));
 }
 let ACTIVE_TAB = 1;
 function stdRooms() {
@@ -497,6 +616,8 @@ function summaryLinesHaichi() {
   if (h.blockScore.on) L.push(['ブロック診断', `${h.blockScore.min}点以上`]);
   if (h.lifeRoute.on) L.push(['生活動線', '作図する']);
   if (h.choreRoute.on) L.push(['家事動線', '作図する']);
+  { const n = clamp(Math.round(h.floors.count || 1), 1, 3), bp = h.blockPlan;
+    if (bp.on && n >= 2) for (let i = 1; i <= n; i++) { const src = bp.floors[i] || {}; const SH = { circulation: '交通', housework: '家事', wet: '生理衛生', common: '共同', private: '個人', storage: '収納' }; const t = BP_KEYS.filter(([k]) => src[k]).map(([k]) => { const v = src[k], lo = v.min || 0, hi = v.max; if (v.optional) return SH[k] + '(任意)'; return SH[k] + (hi != null ? `(${lo > 0 ? lo + '〜' : ''}${hi}マス${lo > 0 ? '' : '以下'})` : lo > 0 ? `(${lo}マス以上)` : ''); }).join('・'); L.push([`${i}階のブロック`, t || '(必要なし)']); } }
   return L;
 }
 function summaryLines() {
@@ -530,13 +651,14 @@ function summaryLinesMadori() {
   if (c.kitchenWash.on) L.push(['キッチン', '洗面脱衣室と隣接']);
   return L;
 }
-function hTotalPoints() { let t = 0; Object.values(S.h).forEach(x => { if (x.on) t += x.points; }); return t; }
+function hTotalPoints() { let t = 0; Object.entries(S.h).forEach(([k, x]) => { if (x.on && (k !== 'blockPlan' || (S.h.floors.count >= 2))) t += x.points; }); return t; }
 function totalPoints() {
   if (S.kind === 'haichi') { let t = 0; Object.values(S.h).forEach(x => { if (x.on) t += x.points; }); return t; }
   let t = 0; Object.entries(S.c).forEach(([k, x]) => { if (x.on && k !== 'fitSite' && k !== 'floors') t += x.points; }); S.rooms.forEach(r => { if (r.type) t += r.points; }); return t;
 }
 function refresh() {
   syncShared();
+  if (bpSig !== clamp(Math.round(S.h.floors.count || 1), 1, 3) + '|' + S.kind) { bpClean(); buildBP(); }
   const a = siteAreaSqm();
   $('areaTxt').textContent = `${a.toFixed(1)}㎡(${(a / 3.305785).toFixed(1)}坪)`;
   drawPreview();
@@ -558,6 +680,12 @@ function buildAssignmentHaichi() {
   out.blockScore = h.blockScore.on ? { min: h.blockScore.min, points: h.blockScore.points } : null;
   out.lifeRoute = h.lifeRoute.on ? { points: h.lifeRoute.points } : null;
   out.choreRoute = h.choreRoute.on ? { points: h.choreRoute.points } : null;
+  { const n = clamp(Math.round(h.floors.count || 1), 1, 3), bp = h.blockPlan;
+    if (bp.on && n >= 2) {
+      const fl = {};
+      for (let i = 1; i <= n; i++) { const src = bp.floors[i] || {}, o = {}; BP_KEYS.forEach(([k]) => { if (src[k]) o[k] = src[k].optional ? { optional: true } : { min: src[k].min == null ? 1 : src[k].min, max: src[k].max == null ? null : src[k].max }; }); fl[i] = o; }
+      out.blockPlan = { points: bp.points, floors: fl };
+    } else out.blockPlan = null; }
   const f = S.flag;
   return {
     format: 'madori-assignment', kind: 'haichi', version: 1,
@@ -766,7 +894,7 @@ $('fileIn').addEventListener('change', e => {
 
 // 初期化
 buildSite(); buildConds(); S.rooms = stdRooms();
-try { const d = JSON.parse(localStorage.getItem('madori-kadai-draft') || 'null'); if (d && d.c && d.rooms) { const hh = d.h; Object.assign(S, d); if (hh) S.h = Object.assign({}, S.h, hh); S.author = ''; if (d.c.totalArea && d.c.totalArea.minVal === undefined) { d.c.totalArea.minVal = d.c.totalArea.minSqm || 80; d.c.totalArea.minUnit = 'sqm'; } } } catch (e) { }
+try { const d = JSON.parse(localStorage.getItem('madori-kadai-draft') || 'null'); if (d && d.c && d.rooms) { const dc = S.c, dh = S.h, mg = (def, src) => { const o = {}; Object.keys(def).forEach(k => { o[k] = Object.assign({}, def[k], src && src[k]); }); return o; }; Object.assign(S, d); S.c = mg(dc, d.c); S.h = mg(dh, d.h); S.rooms = (d.rooms || []).filter(r => r && r.type !== undefined); if (!['madori', 'haichi', 'both'].includes(S.kind)) S.kind = 'madori'; S.author = ''; if (d.c.totalArea && d.c.totalArea.minVal === undefined) { d.c.totalArea.minVal = d.c.totalArea.minSqm || 80; d.c.totalArea.minUnit = 'sqm'; } } } catch (e) { }
 syncForm();
 </script>
 </body>
